@@ -1,0 +1,8 @@
+build/
+ai/data/
+__pycache__/
+*.o
+*.pyc
+.vscode/
+.idea/
+src/gatewayd/web_assets.h

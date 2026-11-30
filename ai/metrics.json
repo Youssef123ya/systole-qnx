@@ -1,0 +1,118 @@
+{
+  "version": "systole-mlp-20261126",
+  "rows": 30800,
+  "patients": {
+    "train": 280,
+    "val": 60,
+    "test": 60
+  },
+  "accuracy": {
+    "train": 1.0,
+    "val": 1.0,
+    "test": 1.0
+  },
+  "test_nll": 0.0004074126275169069,
+  "per_class": [
+    {
+      "class": "NSR",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1320
+    },
+    {
+      "class": "AFib",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 660
+    },
+    {
+      "class": "VT",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 660
+    },
+    {
+      "class": "Brady",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 660
+    },
+    {
+      "class": "Tachy",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 660
+    },
+    {
+      "class": "Artifact",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 660
+    }
+  ],
+  "confusion": [
+    [
+      1320,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      660,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      660,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      660,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      660,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      660
+    ]
+  ],
+  "classes": [
+    "NSR",
+    "AFib",
+    "VT",
+    "Brady",
+    "Tachy",
+    "Artifact"
+  ],
+  "params": 2390
+}

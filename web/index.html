@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Systole · QNX patient monitor</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0c1a14"/><path d="M6 36h12l5-12 7 26 6-34 6 20h16" fill="none" stroke="#35f08a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><b>SYSTOLE</b><span>Real-time patient monitor on QNX 8.0</span></div>
+  </div>
+  <div class="meta">
+    <span class="chip" id="node">-</span>
+    <span class="chip" id="cpus">- CPUs</span>
+    <span class="chip" id="uptime">up --:--:--</span>
+    <span class="chip conn" id="conn">connecting</span>
+    <button class="chip btn" id="sound" type="button">Alarm sound: off</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="monitor">
+    <div id="alarm" class="alarm none" role="status" aria-live="assertive">
+      <span id="alarm-pri">MONITORING</span><span id="alarm-text">No active alarms</span><span id="alarm-more"></span>
+    </div>
+
+    <div class="screen">
+      <div class="traces">
+        <div class="trace">
+          <div class="tlabel ecg">ECG II <small>25 mm/s · 1 mV/div</small></div>
+          <div class="stack"><canvas class="grid-c" id="ecg-grid"></canvas><canvas id="ecg"></canvas></div>
+        </div>
+        <div class="trace short">
+          <div class="tlabel pleth">PLETH</div>
+          <div class="stack"><canvas class="grid-c" id="pleth-grid"></canvas><canvas id="pleth"></canvas></div>
+        </div>
+      </div>
+      <div class="numerics">
+        <div class="num hr"><label>HR <span id="heart" class="heart">&#9829;</span></label><b id="hr">--</b><small>bpm</small></div>
+        <div class="num spo2"><label>SpO<sub>2</sub></label><b id="spo2">--</b><small>%</small></div>
+        <div class="mini">
+          <div><label>QRS</label><b id="qrs">--</b><small>ms</small></div>
+          <div><label>RR var</label><b id="cv">--</b></div>
+          <div><label>Beats</label><b id="beats">--</b></div>
+        </div>
+        <div class="patient"><label>Simulated patient</label><b id="scn">--</b></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="group"><h3>Patient scenario</h3><div class="btns" id="scenarios"></div></div>
+      <div class="group"><h3>Fault injection</h3><div class="btns" id="faults"></div></div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card rt">
+      <h2>Real-time guarantee <small>same code, same data, different scheduling</small></h2>
+      <div class="rt-rows">
+        <div class="rt-row safety"><div class="rt-name"><b>vitalsd</b><span>SCHED_FIFO 60</span></div><div class="rt-stats" id="rt-v"></div></div>
+        <div class="rt-row shadow"><div class="rt-name"><b>shadowd</b><span>normal priority 10</span></div><div class="rt-stats" id="rt-s"></div></div>
+      </div>
+      <canvas id="lag"></canvas>
+      <div class="legend"><span class="sw safety"></span>safety loop <span class="sw shadow"></span>shadow loop <span class="muted">age of the newest processed sample · log scale · 30 s</span></div>
+      <div class="latency" id="latency">Alarm latency: change the patient's rhythm to compare.</div>
+    </section>
+
+    <section class="card ai">
+      <h2>On-device AI <span class="badge">advisory only</span></h2>
+      <div id="ai-bars" class="bars"></div>
+      <div class="ai-meta" id="ai-meta"></div>
+    </section>
+
+    <section class="card procs">
+      <h2>QNX processes <small>supervisord · 10 ms heartbeat watchdog</small></h2>
+      <table>
+        <thead><tr><th>process</th><th>pid</th><th>prio</th><th>state</th><th>restarts</th><th>last recovery</th></tr></thead>
+        <tbody id="procs"></tbody>
+      </table>
+    </section>
+
+    <section class="card events">
+      <h2>Event log</h2>
+      <ol id="events"></ol>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">Synthetic patient for demonstration. Not a medical device. Alarms come from deterministic rules; the AI can only add a low-priority advisory.</footer>
+<div id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>
