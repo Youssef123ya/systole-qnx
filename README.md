@@ -25,7 +25,7 @@ Systole runs the *same* detection code twice: once as `vitalsd` (SCHED_FIFO 60) 
 | **AI runaway**: the classifier spins on every core | QNX `SCHED_SPORADIC` caps it at 2 ms of CPU per 20 ms at priority 55, then demotes it to priority 5. The safety loop's data wait stays at p99 **3.6 ms**, with 0 samples lost. |
 
 All numbers come from `deploy/fault_test.sh` and the dashboard, on a QNX 8.0 VM (QEMU/KVM, 4 vCPUs) running
-inside WSL2 on an i5-12400F laptop. Nested virtualisation adds 2–3 ms of timer jitter; real hardware is tighter.
+inside WSL2 on an Intel i5-12400F desktop. Nested virtualisation adds 2–3 ms of timer jitter; real hardware is tighter.
 
 ## Architecture
 
