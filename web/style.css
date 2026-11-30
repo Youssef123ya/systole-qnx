@@ -130,7 +130,7 @@ button { font: inherit; color: inherit; }
 .latency .o { color: var(--shadow); }
 
 .bars { display: flex; flex-direction: column; gap: 5px; }
-.bar { display: grid; grid-template-columns: 70px 1fr 46px; gap: 8px; align-items: center; font-size: 12px; }
+.bar { display: grid; grid-template-columns: 98px 1fr 46px; gap: 8px; align-items: center; font-size: 12px; white-space: nowrap; }
 .bar .track { height: 10px; background: #111b23; border-radius: 6px; overflow: hidden; }
 .bar .fill { height: 100%; width: 0; background: #2a6d8a; border-radius: 6px; transition: width .25s; }
 .bar.top .fill { background: var(--pleth); }
