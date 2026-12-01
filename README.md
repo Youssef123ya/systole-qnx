@@ -11,6 +11,9 @@ Systole runs the *same* detection code twice: once as `vitalsd` (SCHED_FIFO 60) 
 
 > Category: **Robotics & Medical**. Synthetic patient, for demonstration only: **not a medical device**.
 
+**Demo video (2:41):** [youtu.be/VM0V7WJkpkU](https://youtu.be/VM0V7WJkpkU). Every shot is the live system on the
+QNX 8.0 target: the CPU storm, killing and freezing the safety loop, the AI runaway and a sensor fault.
+
 ![Systole dashboard](docs/dashboard.png)
 
 ## What it shows
